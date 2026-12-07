@@ -1,0 +1,103 @@
+{
+  "sourceRoot": "E:/AI VIDEO EDITING CLIENT/exports",
+  "projects": [
+    {
+      "file": "Curio_Stage_Samay_Raina_59_Crore_v4.mp4",
+      "title": "₹59 Se ₹4 Crore? — Samay Raina's 1M Members",
+      "category": "AI-Generated Videos",
+      "description": "A Hinglish money explainer built from photoreal AI props on bold coloured studio stages. Split-flap counters, evidence cards and slow push-ins walk through how one million ₹59 channel memberships add up — with every estimate clearly labelled on screen.",
+      "tags": ["AI image-to-video", "Kinetic typography", "Data storytelling", "Hinglish VO", "Sound design"],
+      "featured": true,
+      "status": "published",
+      "posterAt": 1.6,
+      "reel": [33, 2.4]
+    },
+    {
+      "file": "Curio_Stage_Dark_Circles.mp4",
+      "title": "Dark Circles: Is It Really Just Sleep?",
+      "category": "AI-Generated Videos",
+      "description": "Myth-busting health reel with macro AI visuals of skin and pigment, a cited study card and two-tier headlines synced to the voiceover — ending on a blue-vs-brown comment hook that drives replies.",
+      "tags": ["AI visuals", "Science explainer", "Motion typography", "Color grading"],
+      "featured": true,
+      "status": "published",
+      "posterAt": 7,
+      "reel": [16.2, 2.4]
+    },
+    {
+      "file": "Explainer_Channel_Antigravity_Vs_Claude_antigravity.mp4",
+      "title": "Antigravity vs Claude — Same Power, Who Wins?",
+      "category": "3D Animation",
+      "description": "A three-round 3D showdown between two AI coding agents, staged in a stylised studio with animated terminals, live scoreboards and approval-gate cards — rendered in Three.js and synced word by word to the narration.",
+      "tags": ["3D animation", "Three.js", "Motion UI", "Word-synced captions"],
+      "featured": true,
+      "status": "published",
+      "posterAt": 3.9,
+      "reel": [43, 2.4]
+    },
+    {
+      "file": "Anabiya_Haya_Parda_Reel1_v2_clean.mp4",
+      "title": "Haya Wala Libaas — Anabiya Collection",
+      "category": "Cinematic Editing",
+      "description": "Cinematic brand-story reel for a modest-fashion label: atmospheric dusk scenes, Arabic verse typography with Hinglish translation, and a seamless move into the real boutique for the product reveal.",
+      "tags": ["Cinematic", "AI scenes", "Arabic typography", "Brand story"],
+      "featured": true,
+      "status": "published",
+      "posterAt": 1.5,
+      "reel": [12, 2.4]
+    },
+    {
+      "file": "Explainer_Channel_Tatkal_Ticket.mp4",
+      "title": "Tatkal Ticket: 4 Steps Before Seats Run Out",
+      "category": "Motion Graphics",
+      "description": "Step-by-step explainer with an animated 3D phone UI, a progress tracker, a countdown lock and a character-led story — turning railway booking rules into a 50-second watch-through.",
+      "tags": ["3D phone UI", "Step tracker", "Explainer", "Captions"],
+      "featured": false,
+      "status": "published",
+      "posterAt": 2,
+      "reel": [35, 2.4]
+    },
+    {
+      "file": "Explainer_Channel_Train_Ticket_Decode_v4.mp4",
+      "title": "Train Ticket Decode — Every Code Explained",
+      "category": "3D Animation",
+      "description": "Rahul's first solo train journey becomes a visual guide to PNR, quota, CNF/RAC/WL and berth codes — 3D characters, an animated reservation slip and colour-coded status cards.",
+      "tags": ["3D characters", "Explainer", "Motion graphics", "Storytelling"],
+      "featured": false,
+      "status": "published",
+      "posterAt": 4.5,
+      "reel": [78, 2.4]
+    },
+    {
+      "file": "Fashion_World_Box_Opening_Extended.mp4",
+      "title": "Fashion World — New Stock Box Opening",
+      "category": "Instagram Reels",
+      "description": "High-energy retail promo for a menswear store: talking-head edit with word-pop captions, product call-out tags, quick cuts on every reveal and a branded end card with the store details.",
+      "tags": ["Retail promo", "Word-pop captions", "Jump cuts", "Brand end card"],
+      "featured": false,
+      "status": "published",
+      "posterAt": 44,
+      "reel": [43.5, 2.4]
+    },
+    {
+      "file": "vdeo_ChatGPT_Plus_Free_StudioPulse.mp4",
+      "title": "ChatGPT Plus Free Trial — Step-by-Step",
+      "category": "Short-Form Content",
+      "description": "Creator tutorial that combines talking-head footage, screen recordings with step badges and clean motion cards for the autopay walkthrough — a technical how-to that stays easy to follow.",
+      "tags": ["Tutorial", "Screen recording", "Step badges", "Talking head"],
+      "featured": false,
+      "status": "published",
+      "posterAt": 54,
+      "reel": [54, 2.4]
+    },
+    {
+      "file": "Meraj_Donation_Final.mp4",
+      "title": "Medical Fundraiser Appeal",
+      "category": "Documentary Editing",
+      "description": "Documentary-style appeal: interview footage with Hindi word-synced captions, a persistent donation QR card, fact cards for the treatment cost and a clear call-to-action end card.",
+      "tags": ["Documentary", "Interview", "Hindi captions", "Fundraiser"],
+      "featured": false,
+      "status": "draft",
+      "posterAt": 2.5
+    }
+  ]
+}

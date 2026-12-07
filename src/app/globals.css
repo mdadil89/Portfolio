@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0a0b;
+  --color-surface: #121214;
+  --color-surface-2: #1a1a1e;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-bone: #f1ece4;
+  --color-muted: #a8a39b;
+  --color-dim: #75716b;
+  --color-amber: #f2a33a;
+  --color-amber-soft: #f6c27a;
+  --color-danger: #f0716a;
+  --color-ok: #5fd39a;
+
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-big-shoulders), var(--font-instrument-sans), sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink text-bone font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-amber);
+    color: #140d03;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  dialog::backdrop {
+    background: rgb(5 5 6 / 0.86);
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Film grain over the whole page, very low opacity */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility glass {
+  background: rgb(18 18 20 / 0.62);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--color-line);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-muted);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.3s;
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+@utility btn-primary {
+  @apply btn bg-amber text-[#140d03] hover:bg-amber-soft;
+}
+@utility btn-ghost {
+  @apply btn border border-line-strong text-bone hover:border-bone/40 hover:bg-white/5;
+}
+@utility field {
+  @apply w-full rounded-xl border border-line bg-surface-2/70 px-4 py-3 text-sm text-bone placeholder:text-dim transition outline-none focus:border-amber/70 focus:bg-surface-2;
+}
+
+/* Scroll reveal (enabled by RevealObserver; content stays visible without JS) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Page transition: every navigation remounts template.tsx */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.page-enter {
+  animation: page-in 0.6s var(--ease-out-expo) backwards;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+.rec-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+/* Home: floating reels beside the hero phone */
+@keyframes float-y {
+  50% {
+    transform: translateY(-14px) rotate(var(--r, 0deg));
+  }
+}
+.float-y {
+  transform: rotate(var(--r, 0deg));
+  animation: float-y 7s ease-in-out infinite;
+}
+
+/* Swapping content (spotlight details) fades up into place */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.fade-up {
+  animation: fade-up 0.7s var(--ease-out-expo) both;
+}
+
+/* Story-style progress bar; duration comes from --dur, paused via data-paused */
+@keyframes story-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.story-fill {
+  transform-origin: left;
+  animation: story-fill var(--dur, 6s) linear both;
+}
+[data-paused="true"] .story-fill {
+  animation-play-state: paused;
+}
+
+.marquee-reverse {
+  animation: marquee 48s linear infinite reverse;
+}
+.marquee-slow {
+  animation: marquee 56s linear infinite;
+}
+.pause-on-hover:hover .marquee-reverse,
+.pause-on-hover:hover .marquee-slow {
+  animation-play-state: paused;
+}
+
+/* Pointer label over videos (see components/site/cursor.tsx) */
+.cursor-label [data-cursor],
+.cursor-label [data-cursor] * {
+  cursor: none;
+}
+.cursor-dot > span {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-radius: 9999px;
+  background: var(--color-amber);
+  color: #140d03;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 40px -10px rgb(242 163 58 / 0.7);
+  transform: scale(0);
+  transition: transform 0.35s var(--ease-out-expo);
+}
+.cursor-dot[data-on="true"] > span {
+  transform: scale(1);
+}
+
+/* Header "Hire Me": a glowing ring that pulses outward, and a lift on hover */
+@keyframes hire-glow {
+  0% {
+    box-shadow:
+      0 0 0 0 rgb(242 163 58 / 0.6),
+      0 10px 30px -8px rgb(242 163 58 / 0.7);
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 0 0 12px rgb(242 163 58 / 0),
+      0 10px 30px -8px rgb(242 163 58 / 0.7);
+  }
+}
+.hire-pop {
+  animation: hire-glow 2.2s ease-out infinite;
+  transition:
+    transform 0.4s var(--ease-out-expo),
+    background-color 0.2s;
+}
+.hire-pop:hover {
+  transform: translateY(-1px) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .ambient-video {
+    display: none;
+  }
+}
